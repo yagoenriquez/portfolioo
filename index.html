@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yago Enríquez — Creative Developer</title>
+<title>Yago Enríquez — Visual Artist</title>
 <link rel="canonical" href="https://yagoenriquez.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -15,8 +15,8 @@
   --fg:#111111;
   --muted:#888888;
   --faint:rgba(17,17,17,0.12);
-  --serif:'Inter',sans-serif;
-  --sans:'Inter',sans-serif;
+  --serif:'Archivo',sans-serif;
+  --sans:'Archivo',sans-serif;
 }
 html{scroll-behavior:smooth;background:#ffffff;color:var(--fg)}
 body{font-family:var(--sans);font-weight:700;-webkit-font-smoothing:antialiased;overflow-x:hidden;background:#ffffff}
@@ -45,7 +45,7 @@ nav *{pointer-events:all}
 .home-video-wrap{position:absolute;inset:0;z-index:0;overflow:hidden}
 .home-video-wrap video{width:100%;height:100%;object-fit:cover;display:block}
 .home-center{text-align:center;position:relative;z-index:2}
-.home-name{font-family:var(--sans);font-size:clamp(44px,7.5vw,92px);font-weight:700;letter-spacing:-.02em;line-height:1.04;margin:0;text-shadow:0 2px 24px rgba(255,255,255,.85)}
+.home-name{text-transform:uppercase;font-family:var(--sans);font-size:clamp(44px,7.5vw,92px);font-weight:700;letter-spacing:-.02em;line-height:1.04;margin:0}
 
 /* ── PAGE HEADER (compacto: el contenido empieza arriba) ── */
 .page-header{padding:88px 48px 36px;border-bottom:1px solid var(--faint);display:flex;align-items:baseline;justify-content:space-between}
@@ -101,6 +101,24 @@ nav *{pointer-events:all}
 /* FADE-IN ANIMATION FOR ELEMENTS */
 .fade-up{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.25,.46,.45,.94),transform .7s cubic-bezier(.25,.46,.45,.94)}
 .fade-up.in{opacity:1;transform:translateY(0)}
+
+/* ── MÓVIL ── */
+@media (max-width:760px){
+  nav{flex-direction:column;gap:14px;padding:18px 20px 12px}
+  body:not([data-page="home"]) nav{background:rgba(255,255,255,.95)}
+  .nav-links{width:100%;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  .nav-link{font-size:12px;letter-spacing:.07em;white-space:nowrap}
+  .page-header,.page-header.compact{padding:108px 20px 20px}
+  .page-count{font-size:12px}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);padding:12px 8px 32px}
+  .about-layout{padding:108px 24px 0}
+  .about-slideshow{padding:0 0 32px;margin-bottom:0}
+  .about-email{font-size:15px}
+  .about-footer{margin-top:40px;padding:24px 20px 32px;gap:16px}
+}
+@media (max-width:360px){
+  .nav-link{font-size:11px;letter-spacing:.03em}
+}
 </style>
 </head>
 <body>
@@ -120,8 +138,8 @@ nav *{pointer-events:all}
 <div class="page" id="home">
   <div class="home-inner">
     <div class="home-video-wrap" aria-hidden="true">
-      <video id="home-video" autoplay muted loop playsinline>
-        <source src="images/video/Timeline%201.mp4" type="video/mp4">
+      <video id="home-video" poster="images/web/video/poster.webp" autoplay muted loop playsinline>
+        <source src="images/web/video/home.mp4" type="video/mp4">
       </video>
     </div>
     <div class="home-center">
@@ -138,18 +156,18 @@ nav *{pointer-events:all}
   </div>
   <div class="gallery-grid">
 
-    <div class="gal-item fade-up" onclick="openLightbox('0000','2024','images/digital/0000.png','1/1')"><div class="gal-img" style="aspect-ratio:1/1"><img src="images/digital/0000.png" alt="0000"><div class="gal-overlay"><div class="gal-label">0000</div><div class="gal-year">2024</div></div></div></div>
-    <div class="gal-item fade-up" onclick="openLightbox('0016','2024','images/digital/0016.png','1/1')"><div class="gal-img" style="aspect-ratio:1/1"><img src="images/digital/0016.png" alt="0016"><div class="gal-overlay"><div class="gal-label">0016</div><div class="gal-year">2024</div></div></div></div>
-    <div class="gal-item fade-up" onclick="openLightbox('0017','2024','images/digital/0017.png','1/1')"><div class="gal-img" style="aspect-ratio:1/1"><img src="images/digital/0017.png" alt="0017"><div class="gal-overlay"><div class="gal-label">0017</div><div class="gal-year">2024</div></div></div></div>
-    <div class="gal-item fade-up" onclick="openLightbox('0020','2024','images/digital/0020.png','1/1')"><div class="gal-img" style="aspect-ratio:1/1"><img src="images/digital/0020.png" alt="0020"><div class="gal-overlay"><div class="gal-label">0020</div><div class="gal-year">2024</div></div></div></div>
-    <div class="gal-item fade-up" onclick="openLightbox('0025','2024','images/digital/0025.png','1/1')"><div class="gal-img" style="aspect-ratio:1/1"><img src="images/digital/0025.png" alt="0025"><div class="gal-overlay"><div class="gal-label">0025</div><div class="gal-year">2024</div></div></div></div>
-    <div class="gal-item fade-up" onclick="openLightbox('0034','2024','images/digital/0034.png','1/1')"><div class="gal-img" style="aspect-ratio:1/1"><img src="images/digital/0034.png" alt="0034"><div class="gal-overlay"><div class="gal-label">0034</div><div class="gal-year">2024</div></div></div></div>
-    <div class="gal-item fade-up" onclick="openLightbox('0038','2024','images/digital/0038.png','1/1')"><div class="gal-img" style="aspect-ratio:1/1"><img src="images/digital/0038.png" alt="0038"><div class="gal-overlay"><div class="gal-label">0038</div><div class="gal-year">2024</div></div></div></div>
-    <div class="gal-item fade-up" onclick="openLightbox('0039','2024','images/digital/0039.png','1/1')"><div class="gal-img" style="aspect-ratio:1/1"><img src="images/digital/0039.png" alt="0039"><div class="gal-overlay"><div class="gal-label">0039</div><div class="gal-year">2024</div></div></div></div>
-    <div class="gal-item fade-up" onclick="openLightbox('0176','2024','images/digital/0176.png','1/1')"><div class="gal-img" style="aspect-ratio:1/1"><img src="images/digital/0176.png" alt="0176"><div class="gal-overlay"><div class="gal-label">0176</div><div class="gal-year">2024</div></div></div></div>
-    <div class="gal-item fade-up" onclick="openLightbox('0177','2024','images/digital/0177.png','1/1')"><div class="gal-img" style="aspect-ratio:1/1"><img src="images/digital/0177.png" alt="0177"><div class="gal-overlay"><div class="gal-label">0177</div><div class="gal-year">2024</div></div></div></div>
-    <div class="gal-item fade-up" onclick="openLightbox('0251','2024','images/digital/0251.png','1/1')"><div class="gal-img" style="aspect-ratio:1/1"><img src="images/digital/0251.png" alt="0251"><div class="gal-overlay"><div class="gal-label">0251</div><div class="gal-year">2024</div></div></div></div>
-    <div class="gal-item fade-up" onclick="openLightbox('IMG 0176','2024','images/digital/IMG_0176.jpg','3/4')"><div class="gal-img" style="aspect-ratio:3/4"><img src="images/digital/IMG_0176.jpg" alt="IMG 0176"><div class="gal-overlay"><div class="gal-label">IMG 0176</div><div class="gal-year">2024</div></div></div></div>
+    <div class="gal-item fade-up" onclick="openLightbox('0000','2024','images/web/digital/0000.webp','1/1')"><div class="gal-img" style="aspect-ratio:1/1"><img loading="lazy" decoding="async" src="images/web/digital/0000-s.webp" alt="0000"><div class="gal-overlay"><div class="gal-label">0000</div><div class="gal-year">2024</div></div></div></div>
+    <div class="gal-item fade-up" onclick="openLightbox('0016','2024','images/web/digital/0016.webp','1/1')"><div class="gal-img" style="aspect-ratio:1/1"><img loading="lazy" decoding="async" src="images/web/digital/0016-s.webp" alt="0016"><div class="gal-overlay"><div class="gal-label">0016</div><div class="gal-year">2024</div></div></div></div>
+    <div class="gal-item fade-up" onclick="openLightbox('0017','2024','images/web/digital/0017.webp','1/1')"><div class="gal-img" style="aspect-ratio:1/1"><img loading="lazy" decoding="async" src="images/web/digital/0017-s.webp" alt="0017"><div class="gal-overlay"><div class="gal-label">0017</div><div class="gal-year">2024</div></div></div></div>
+    <div class="gal-item fade-up" onclick="openLightbox('0020','2024','images/web/digital/0020.webp','1/1')"><div class="gal-img" style="aspect-ratio:1/1"><img loading="lazy" decoding="async" src="images/web/digital/0020-s.webp" alt="0020"><div class="gal-overlay"><div class="gal-label">0020</div><div class="gal-year">2024</div></div></div></div>
+    <div class="gal-item fade-up" onclick="openLightbox('0025','2024','images/web/digital/0025.webp','1/1')"><div class="gal-img" style="aspect-ratio:1/1"><img loading="lazy" decoding="async" src="images/web/digital/0025-s.webp" alt="0025"><div class="gal-overlay"><div class="gal-label">0025</div><div class="gal-year">2024</div></div></div></div>
+    <div class="gal-item fade-up" onclick="openLightbox('0034','2024','images/web/digital/0034.webp','1/1')"><div class="gal-img" style="aspect-ratio:1/1"><img loading="lazy" decoding="async" src="images/web/digital/0034-s.webp" alt="0034"><div class="gal-overlay"><div class="gal-label">0034</div><div class="gal-year">2024</div></div></div></div>
+    <div class="gal-item fade-up" onclick="openLightbox('0038','2024','images/web/digital/0038.webp','1/1')"><div class="gal-img" style="aspect-ratio:1/1"><img loading="lazy" decoding="async" src="images/web/digital/0038-s.webp" alt="0038"><div class="gal-overlay"><div class="gal-label">0038</div><div class="gal-year">2024</div></div></div></div>
+    <div class="gal-item fade-up" onclick="openLightbox('0039','2024','images/web/digital/0039.webp','1/1')"><div class="gal-img" style="aspect-ratio:1/1"><img loading="lazy" decoding="async" src="images/web/digital/0039-s.webp" alt="0039"><div class="gal-overlay"><div class="gal-label">0039</div><div class="gal-year">2024</div></div></div></div>
+    <div class="gal-item fade-up" onclick="openLightbox('0176','2024','images/web/digital/0176.webp','1/1')"><div class="gal-img" style="aspect-ratio:1/1"><img loading="lazy" decoding="async" src="images/web/digital/0176-s.webp" alt="0176"><div class="gal-overlay"><div class="gal-label">0176</div><div class="gal-year">2024</div></div></div></div>
+    <div class="gal-item fade-up" onclick="openLightbox('0177','2024','images/web/digital/0177.webp','1/1')"><div class="gal-img" style="aspect-ratio:1/1"><img loading="lazy" decoding="async" src="images/web/digital/0177-s.webp" alt="0177"><div class="gal-overlay"><div class="gal-label">0177</div><div class="gal-year">2024</div></div></div></div>
+    <div class="gal-item fade-up" onclick="openLightbox('0251','2024','images/web/digital/0251.webp','1/1')"><div class="gal-img" style="aspect-ratio:1/1"><img loading="lazy" decoding="async" src="images/web/digital/0251-s.webp" alt="0251"><div class="gal-overlay"><div class="gal-label">0251</div><div class="gal-year">2024</div></div></div></div>
+    <div class="gal-item fade-up" onclick="openLightbox('IMG 0176','2024','images/web/digital/IMG_0176.webp','3/4')"><div class="gal-img" style="aspect-ratio:3/4"><img loading="lazy" decoding="async" src="images/web/digital/IMG_0176-s.webp" alt="IMG 0176"><div class="gal-overlay"><div class="gal-label">IMG 0176</div><div class="gal-year">2024</div></div></div></div>
 
   </div>
 </div>
@@ -162,11 +180,11 @@ nav *{pointer-events:all}
   </div>
   <div class="gallery-grid">
 
-    <div class="gal-item fade-up" onclick="openLightbox('1','2024','images/physical/1.JPG','3/4')"><div class="gal-img" style="aspect-ratio:3/4"><img src="images/physical/1.JPG" alt="1"><div class="gal-overlay"><div class="gal-label">1</div><div class="gal-year">2024</div></div></div></div>
-    <div class="gal-item fade-up" onclick="openLightbox('11','2024','images/physical/11.jpg','3/4')"><div class="gal-img" style="aspect-ratio:3/4"><img src="images/physical/11.jpg" alt="11"><div class="gal-overlay"><div class="gal-label">11</div><div class="gal-year">2024</div></div></div></div>
-    <div class="gal-item fade-up" onclick="openLightbox('IMG 3217','2024','images/physical/IMG_3217.JPG','4/3')"><div class="gal-img" style="aspect-ratio:4/3"><img src="images/physical/IMG_3217.JPG" alt="IMG 3217"><div class="gal-overlay"><div class="gal-label">IMG 3217</div><div class="gal-year">2024</div></div></div></div>
-    <div class="gal-item fade-up" onclick="openLightbox('IMG 6044','2024','images/physical/IMG_6044.jpg','3/4')"><div class="gal-img" style="aspect-ratio:3/4"><img src="images/physical/IMG_6044.jpg" alt="IMG 6044"><div class="gal-overlay"><div class="gal-label">IMG 6044</div><div class="gal-year">2024</div></div></div></div>
-    <div class="gal-item fade-up" onclick="openLightbox('IMG 6089','2024','images/physical/IMG_6089.jpg','3/4')"><div class="gal-img" style="aspect-ratio:3/4"><img src="images/physical/IMG_6089.jpg" alt="IMG 6089"><div class="gal-overlay"><div class="gal-label">IMG 6089</div><div class="gal-year">2024</div></div></div></div>
+    <div class="gal-item fade-up" onclick="openLightbox('1','2024','images/web/physical/1.webp','3/4')"><div class="gal-img" style="aspect-ratio:3/4"><img loading="lazy" decoding="async" src="images/web/physical/1-s.webp" alt="1"><div class="gal-overlay"><div class="gal-label">1</div><div class="gal-year">2024</div></div></div></div>
+    <div class="gal-item fade-up" onclick="openLightbox('11','2024','images/web/physical/11.webp','3/4')"><div class="gal-img" style="aspect-ratio:3/4"><img loading="lazy" decoding="async" src="images/web/physical/11-s.webp" alt="11"><div class="gal-overlay"><div class="gal-label">11</div><div class="gal-year">2024</div></div></div></div>
+    <div class="gal-item fade-up" onclick="openLightbox('IMG 3217','2024','images/web/physical/IMG_3217.webp','4/3')"><div class="gal-img" style="aspect-ratio:4/3"><img loading="lazy" decoding="async" src="images/web/physical/IMG_3217-s.webp" alt="IMG 3217"><div class="gal-overlay"><div class="gal-label">IMG 3217</div><div class="gal-year">2024</div></div></div></div>
+    <div class="gal-item fade-up" onclick="openLightbox('IMG 6044','2024','images/web/physical/IMG_6044.webp','3/4')"><div class="gal-img" style="aspect-ratio:3/4"><img loading="lazy" decoding="async" src="images/web/physical/IMG_6044-s.webp" alt="IMG 6044"><div class="gal-overlay"><div class="gal-label">IMG 6044</div><div class="gal-year">2024</div></div></div></div>
+    <div class="gal-item fade-up" onclick="openLightbox('IMG 6089','2024','images/web/physical/IMG_6089.webp','3/4')"><div class="gal-img" style="aspect-ratio:3/4"><img loading="lazy" decoding="async" src="images/web/physical/IMG_6089-s.webp" alt="IMG 6089"><div class="gal-overlay"><div class="gal-label">IMG 6089</div><div class="gal-year">2024</div></div></div></div>
 
   </div>
 </div>
@@ -179,24 +197,24 @@ nav *{pointer-events:all}
   </div>
   <div class="gallery-grid" id="gallery-grid">
 
-    <div class="gal-item fade-up" onclick="openLightbox('IMG 0173','2024','images/gallery/IMG_0173.JPG','4/3')"><div class="gal-img" style="aspect-ratio:4/3"><img src="images/gallery/IMG_0173.JPG" alt="IMG 0173"><div class="gal-overlay"><div class="gal-label">IMG 0173</div><div class="gal-year">2024</div></div></div></div>
-    <div class="gal-item fade-up" onclick="openLightbox('IMG 0243','2024','images/gallery/IMG_0243.JPG','3/4')"><div class="gal-img" style="aspect-ratio:3/4"><img src="images/gallery/IMG_0243.JPG" alt="IMG 0243"><div class="gal-overlay"><div class="gal-label">IMG 0243</div><div class="gal-year">2024</div></div></div></div>
-    <div class="gal-item fade-up" onclick="openLightbox('IMG 0392','2024','images/gallery/IMG_0392.JPG','1/1')"><div class="gal-img" style="aspect-ratio:1/1"><img src="images/gallery/IMG_0392.JPG" alt="IMG 0392"><div class="gal-overlay"><div class="gal-label">IMG 0392</div><div class="gal-year">2024</div></div></div></div>
-    <div class="gal-item wide fade-up" onclick="openLightbox('IMG 1320','2024','images/gallery/IMG_1320.JPG','16/9')"><div class="gal-img" style="aspect-ratio:16/9"><img src="images/gallery/IMG_1320.JPG" alt="IMG 1320"><div class="gal-overlay"><div class="gal-label">IMG 1320</div><div class="gal-year">2024</div></div></div></div>
-    <div class="gal-item fade-up" onclick="openLightbox('IMG 2858','2024','images/gallery/IMG_2858.JPG','4/3')"><div class="gal-img" style="aspect-ratio:4/3"><img src="images/gallery/IMG_2858.JPG" alt="IMG 2858"><div class="gal-overlay"><div class="gal-label">IMG 2858</div><div class="gal-year">2024</div></div></div></div>
-    <div class="gal-item fade-up" onclick="openLightbox('IMG 3137','2024','images/gallery/IMG_3137.JPG','3/4')"><div class="gal-img" style="aspect-ratio:3/4"><img src="images/gallery/IMG_3137.JPG" alt="IMG 3137"><div class="gal-overlay"><div class="gal-label">IMG 3137</div><div class="gal-year">2024</div></div></div></div>
-    <div class="gal-item fade-up" onclick="openLightbox('IMG 3196','2024','images/gallery/IMG_3196.JPG','1/1')"><div class="gal-img" style="aspect-ratio:1/1"><img src="images/gallery/IMG_3196.JPG" alt="IMG 3196"><div class="gal-overlay"><div class="gal-label">IMG 3196</div><div class="gal-year">2024</div></div></div></div>
-    <div class="gal-item fade-up" onclick="openLightbox('IMG 3332','2024','images/gallery/IMG_3332.JPG','4/3')"><div class="gal-img" style="aspect-ratio:4/3"><img src="images/gallery/IMG_3332.JPG" alt="IMG 3332"><div class="gal-overlay"><div class="gal-label">IMG 3332</div><div class="gal-year">2024</div></div></div></div>
-    <div class="gal-item fade-up" onclick="openLightbox('IMG 3411','2024','images/gallery/IMG_3411.JPG','3/4')"><div class="gal-img" style="aspect-ratio:3/4"><img src="images/gallery/IMG_3411.JPG" alt="IMG 3411"><div class="gal-overlay"><div class="gal-label">IMG 3411</div><div class="gal-year">2024</div></div></div></div>
-    <div class="gal-item fade-up" onclick="openLightbox('IMG 3927','2024','images/gallery/IMG_3927.JPG','1/1')"><div class="gal-img" style="aspect-ratio:1/1"><img src="images/gallery/IMG_3927.JPG" alt="IMG 3927"><div class="gal-overlay"><div class="gal-label">IMG 3927</div><div class="gal-year">2024</div></div></div></div>
-    <div class="gal-item fade-up" onclick="openLightbox('IMG 3972','2024','images/gallery/IMG_3972.JPG','4/3')"><div class="gal-img" style="aspect-ratio:4/3"><img src="images/gallery/IMG_3972.JPG" alt="IMG 3972"><div class="gal-overlay"><div class="gal-label">IMG 3972</div><div class="gal-year">2024</div></div></div></div>
-    <div class="gal-item fade-up" onclick="openLightbox('IMG 4831','2024','images/gallery/IMG_4831.JPG','3/4')"><div class="gal-img" style="aspect-ratio:3/4"><img src="images/gallery/IMG_4831.JPG" alt="IMG 4831"><div class="gal-overlay"><div class="gal-label">IMG 4831</div><div class="gal-year">2024</div></div></div></div>
-    <div class="gal-item fade-up" onclick="openLightbox('IMG 4930','2024','images/gallery/IMG_4930.JPG','4/3')"><div class="gal-img" style="aspect-ratio:4/3"><img src="images/gallery/IMG_4930.JPG" alt="IMG 4930"><div class="gal-overlay"><div class="gal-label">IMG 4930</div><div class="gal-year">2024</div></div></div></div>
-    <div class="gal-item fade-up" onclick="openLightbox('IMG 4942','2024','images/gallery/IMG_4942.JPG','3/4')"><div class="gal-img" style="aspect-ratio:3/4"><img src="images/gallery/IMG_4942.JPG" alt="IMG 4942"><div class="gal-overlay"><div class="gal-label">IMG 4942</div><div class="gal-year">2024</div></div></div></div>
-    <div class="gal-item fade-up" onclick="openLightbox('IMG 5000','2024','images/gallery/IMG_5000.JPG','1/1')"><div class="gal-img" style="aspect-ratio:1/1"><img src="images/gallery/IMG_5000.JPG" alt="IMG 5000"><div class="gal-overlay"><div class="gal-label">IMG 5000</div><div class="gal-year">2024</div></div></div></div>
-    <div class="gal-item fade-up" onclick="openLightbox('Work','2024','images/gallery/450160b1-fcac-4b31-973b-8a1701667fe8.JPG','4/3')"><div class="gal-img" style="aspect-ratio:4/3"><img src="images/gallery/450160b1-fcac-4b31-973b-8a1701667fe8.JPG" alt="Work"><div class="gal-overlay"><div class="gal-label">Work</div><div class="gal-year">2024</div></div></div></div>
-    <div class="gal-item fade-up" onclick="openLightbox('Mine','2024','images/gallery/mine1.jpg','3/4')"><div class="gal-img" style="aspect-ratio:3/4"><img src="images/gallery/mine1.jpg" alt="Mine"><div class="gal-overlay"><div class="gal-label">Mine</div><div class="gal-year">2024</div></div></div></div>
-    <div class="gal-item fade-up" onclick="openLightbox('Photo','2024','images/gallery/WhatsApp%20Image%202025-12-09%20at%2010.18.02%20(4).jpeg','1/1')"><div class="gal-img" style="aspect-ratio:1/1"><img src="images/gallery/WhatsApp%20Image%202025-12-09%20at%2010.18.02%20(4).jpeg" alt="Photo"><div class="gal-overlay"><div class="gal-label">Photo</div><div class="gal-year">2024</div></div></div></div>
+    <div class="gal-item fade-up" onclick="openLightbox('IMG 0173','2024','images/web/gallery/IMG_0173.webp','4/3')"><div class="gal-img" style="aspect-ratio:4/3"><img loading="lazy" decoding="async" src="images/web/gallery/IMG_0173-s.webp" alt="IMG 0173"><div class="gal-overlay"><div class="gal-label">IMG 0173</div><div class="gal-year">2024</div></div></div></div>
+    <div class="gal-item fade-up" onclick="openLightbox('IMG 0243','2024','images/web/gallery/IMG_0243.webp','3/4')"><div class="gal-img" style="aspect-ratio:3/4"><img loading="lazy" decoding="async" src="images/web/gallery/IMG_0243-s.webp" alt="IMG 0243"><div class="gal-overlay"><div class="gal-label">IMG 0243</div><div class="gal-year">2024</div></div></div></div>
+    <div class="gal-item fade-up" onclick="openLightbox('IMG 0392','2024','images/web/gallery/IMG_0392.webp','1/1')"><div class="gal-img" style="aspect-ratio:1/1"><img loading="lazy" decoding="async" src="images/web/gallery/IMG_0392-s.webp" alt="IMG 0392"><div class="gal-overlay"><div class="gal-label">IMG 0392</div><div class="gal-year">2024</div></div></div></div>
+    <div class="gal-item wide fade-up" onclick="openLightbox('IMG 1320','2024','images/web/gallery/IMG_1320.webp','16/9')"><div class="gal-img" style="aspect-ratio:16/9"><img loading="lazy" decoding="async" src="images/web/gallery/IMG_1320-s.webp" alt="IMG 1320"><div class="gal-overlay"><div class="gal-label">IMG 1320</div><div class="gal-year">2024</div></div></div></div>
+    <div class="gal-item fade-up" onclick="openLightbox('IMG 2858','2024','images/web/gallery/IMG_2858.webp','4/3')"><div class="gal-img" style="aspect-ratio:4/3"><img loading="lazy" decoding="async" src="images/web/gallery/IMG_2858-s.webp" alt="IMG 2858"><div class="gal-overlay"><div class="gal-label">IMG 2858</div><div class="gal-year">2024</div></div></div></div>
+    <div class="gal-item fade-up" onclick="openLightbox('IMG 3137','2024','images/web/gallery/IMG_3137.webp','3/4')"><div class="gal-img" style="aspect-ratio:3/4"><img loading="lazy" decoding="async" src="images/web/gallery/IMG_3137-s.webp" alt="IMG 3137"><div class="gal-overlay"><div class="gal-label">IMG 3137</div><div class="gal-year">2024</div></div></div></div>
+    <div class="gal-item fade-up" onclick="openLightbox('IMG 3196','2024','images/web/gallery/IMG_3196.webp','1/1')"><div class="gal-img" style="aspect-ratio:1/1"><img loading="lazy" decoding="async" src="images/web/gallery/IMG_3196-s.webp" alt="IMG 3196"><div class="gal-overlay"><div class="gal-label">IMG 3196</div><div class="gal-year">2024</div></div></div></div>
+    <div class="gal-item fade-up" onclick="openLightbox('IMG 3332','2024','images/gallery/IMG_3332.JPG','4/3')"><div class="gal-img" style="aspect-ratio:4/3"><img loading="lazy" decoding="async" src="images/gallery/IMG_3332.JPG" alt="IMG 3332"><div class="gal-overlay"><div class="gal-label">IMG 3332</div><div class="gal-year">2024</div></div></div></div>
+    <div class="gal-item fade-up" onclick="openLightbox('IMG 3411','2024','images/web/gallery/IMG_3411.webp','3/4')"><div class="gal-img" style="aspect-ratio:3/4"><img loading="lazy" decoding="async" src="images/web/gallery/IMG_3411-s.webp" alt="IMG 3411"><div class="gal-overlay"><div class="gal-label">IMG 3411</div><div class="gal-year">2024</div></div></div></div>
+    <div class="gal-item fade-up" onclick="openLightbox('IMG 3927','2024','images/web/gallery/IMG_3927.webp','1/1')"><div class="gal-img" style="aspect-ratio:1/1"><img loading="lazy" decoding="async" src="images/web/gallery/IMG_3927-s.webp" alt="IMG 3927"><div class="gal-overlay"><div class="gal-label">IMG 3927</div><div class="gal-year">2024</div></div></div></div>
+    <div class="gal-item fade-up" onclick="openLightbox('IMG 3972','2024','images/web/gallery/IMG_3972.webp','4/3')"><div class="gal-img" style="aspect-ratio:4/3"><img loading="lazy" decoding="async" src="images/web/gallery/IMG_3972-s.webp" alt="IMG 3972"><div class="gal-overlay"><div class="gal-label">IMG 3972</div><div class="gal-year">2024</div></div></div></div>
+    <div class="gal-item fade-up" onclick="openLightbox('IMG 4831','2024','images/web/gallery/IMG_4831.webp','3/4')"><div class="gal-img" style="aspect-ratio:3/4"><img loading="lazy" decoding="async" src="images/web/gallery/IMG_4831-s.webp" alt="IMG 4831"><div class="gal-overlay"><div class="gal-label">IMG 4831</div><div class="gal-year">2024</div></div></div></div>
+    <div class="gal-item fade-up" onclick="openLightbox('IMG 4930','2024','images/web/gallery/IMG_4930.webp','4/3')"><div class="gal-img" style="aspect-ratio:4/3"><img loading="lazy" decoding="async" src="images/web/gallery/IMG_4930-s.webp" alt="IMG 4930"><div class="gal-overlay"><div class="gal-label">IMG 4930</div><div class="gal-year">2024</div></div></div></div>
+    <div class="gal-item fade-up" onclick="openLightbox('IMG 4942','2024','images/web/gallery/IMG_4942.webp','3/4')"><div class="gal-img" style="aspect-ratio:3/4"><img loading="lazy" decoding="async" src="images/web/gallery/IMG_4942-s.webp" alt="IMG 4942"><div class="gal-overlay"><div class="gal-label">IMG 4942</div><div class="gal-year">2024</div></div></div></div>
+    <div class="gal-item fade-up" onclick="openLightbox('IMG 5000','2024','images/web/gallery/IMG_5000.webp','1/1')"><div class="gal-img" style="aspect-ratio:1/1"><img loading="lazy" decoding="async" src="images/web/gallery/IMG_5000-s.webp" alt="IMG 5000"><div class="gal-overlay"><div class="gal-label">IMG 5000</div><div class="gal-year">2024</div></div></div></div>
+    <div class="gal-item fade-up" onclick="openLightbox('Work','2024','images/web/gallery/450160b1-fcac-4b31-973b-8a1701667fe8.webp','4/3')"><div class="gal-img" style="aspect-ratio:4/3"><img loading="lazy" decoding="async" src="images/web/gallery/450160b1-fcac-4b31-973b-8a1701667fe8-s.webp" alt="Work"><div class="gal-overlay"><div class="gal-label">Work</div><div class="gal-year">2024</div></div></div></div>
+    <div class="gal-item fade-up" onclick="openLightbox('Mine','2024','images/web/gallery/mine1.webp','3/4')"><div class="gal-img" style="aspect-ratio:3/4"><img loading="lazy" decoding="async" src="images/web/gallery/mine1-s.webp" alt="Mine"><div class="gal-overlay"><div class="gal-label">Mine</div><div class="gal-year">2024</div></div></div></div>
+    <div class="gal-item fade-up" onclick="openLightbox('Photo','2024','images/web/gallery/whatsapp-2025-12-09.webp','1/1')"><div class="gal-img" style="aspect-ratio:1/1"><img loading="lazy" decoding="async" src="images/web/gallery/whatsapp-2025-12-09-s.webp" alt="Photo"><div class="gal-overlay"><div class="gal-label">Photo</div><div class="gal-year">2024</div></div></div></div>
 
   </div>
 </div>
@@ -216,15 +234,15 @@ nav *{pointer-events:all}
   <div class="about-layout">
     <div class="about-slideshow fade-up">
       <div class="about-slideshow-frame" id="about-slideshow">
-        <img src="images/aboutme/IMG_7527.jpg" alt="Yago Enríquez" class="active" data-about-slide="0">
-        <img src="images/aboutme/IMG_7528.jpg" alt="Yago Enríquez" data-about-slide="1">
-        <img src="images/aboutme/IMG_8045.JPG" alt="Yago Enríquez" data-about-slide="2">
+        <img loading="lazy" decoding="async" src="images/web/aboutme/IMG_7527.webp" alt="Yago Enríquez" class="active" data-about-slide="0">
+        <img loading="lazy" decoding="async" src="images/web/aboutme/IMG_7528.webp" alt="Yago Enríquez" data-about-slide="1">
+        <img loading="lazy" decoding="async" src="images/web/aboutme/IMG_8045.webp" alt="Yago Enríquez" data-about-slide="2">
       </div>
     </div>
 
     <div class="fade-up">
       <div class="about-bio">
-        <p class="about-bio-lead">Hola! Im a visual artist from Logroño (La Rioja), based in Madrid</p>
+        <p class="about-bio-lead">Hola! I'm a visual artist from Logroño (La Rioja), based in Valencia</p>
       </div>
 
       <div class="about-contact-block">
@@ -241,7 +259,7 @@ nav *{pointer-events:all}
     </div>
   </div>
   <div class="about-footer">
-    <span class="footer-copy">© 2025 Yago Enríquez</span>
+    <span class="footer-copy">© <span id="year">2026</span> Yago Enríquez</span>
     <span class="footer-right">All rights reserved</span>
   </div>
 </div>
@@ -255,6 +273,7 @@ function showPage(id){
   const next=document.getElementById(id);
   if(prev&&prev!==next){prev.classList.remove('shown');setTimeout(()=>{if(!prev.classList.contains('shown'))prev.classList.remove('visible')},400)}
   current=id;
+  document.body.dataset.page=id;
   next.classList.add('visible');
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     next.classList.add('shown');
@@ -301,7 +320,7 @@ function openLightbox(title,year,src,aspect){
   const lb=document.getElementById('lightbox');
   const wrap=document.getElementById('lb-img-wrap');
   const [w,h]=aspect.split('/').map(Number);
-  const maxW=Math.min(window.innerWidth*.58,640);
+  const maxW=window.innerWidth<=760?window.innerWidth*.92:Math.min(window.innerWidth*.58,640);
   wrap.innerHTML='';
   const img=document.createElement('img');
   img.className='lb-img';
@@ -327,6 +346,9 @@ if(homeVideo){
   homeVideo.muted=true;
   homeVideo.play().catch(()=>{});
 }
+
+// ── AÑO DEL PIE ──
+document.getElementById('year').textContent=new Date().getFullYear();
 
 // ── INIT ──
 showPage('home');
